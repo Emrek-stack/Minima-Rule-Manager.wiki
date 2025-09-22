@@ -1,5 +1,3 @@
-### 3. **API Referansı** Sayfası İçin:
-
 ```markdown
 # API Referansı
 
