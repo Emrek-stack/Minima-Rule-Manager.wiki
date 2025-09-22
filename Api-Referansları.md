@@ -1,7 +1,3 @@
-### 2. **E-ticaret Örnekleri** Sayfası İçin:
-
-Mevcut `docs/ECOMMERCE_EXAMPLES.md` dosyasının içeriğini kopyalayabilirsin. GitHub Wiki editöründe yeni sayfa oluştururken bu içeriği yapıştır.
-
 ### 3. **API Referansı** Sayfası İçin:
 
 ```markdown
