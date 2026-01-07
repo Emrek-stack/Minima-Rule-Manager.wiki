@@ -1,37 +1,61 @@
-# Minima RuleEngine
+![RuleEngine](assets/rulemanager.png)
 
-Minima RuleEngine, .NET 8 için geliştirilmiş güçlü ve esnek bir kural motoru kütüphanesidir. C# kodunu dinamik olarak derleyip çalıştırarak, iş kurallarınızı kod değişikliği yapmadan güncelleyebilirsiniz.
+# RuleEngine & CampaignEngine
 
-## Özellikler
+RuleEngine, .NET uygulamalarinda dinamik kural calistirma ve kampanya yonetimi icin tasarlanmis, kurumsal kullanima uygun bir NuGet paket ailesidir. Roslyn tabanli C# expression derleme, versiyonlama, audit logging ve SQLite kaliciligi ile gelir.
 
-- **C# Rule Compilation**: Roslyn tabanlı dinamik C# kural derleme
-- **SQLite Persistence**: Kural depolama ve versiyonlama
-- **Async Support**: Tam async/await desteği
-- **Versioning**: Kural versiyonlama ve geri alma
-- **Auditing**: Kapsamlı çalıştırma audit kayıtları
-- **Import/Export**: JSON tabanlı kural import/export
-- **MVC Integration**: Hazır ASP.NET Core MVC örnek uygulama
-- **KnockoutJS Frontend**: Tam kural builder UI (Gordios'tan port edildi)
+## Neden RuleEngine?
 
-## Hızlı Başlangıç
+- Yuksek performansli derleme ve cache
+- Versiyonlama, audit log ve geri alma
+- Tasarlanmis metadata (rule editor entegrasyonu)
+- DI uyumlu, coklu framework hedefleme (.NET 8/9/10)
+- Kampanya altyapisi (CampaignEngine.Core)
+
+## Paketler
+
+- `Minima.RuleEngine.Core` - Kural motoru cekirdegi
+- `Minima.RuleEngine.Sqlite` - SQLite kalicilik ve audit
+- `Minima.CampaignEngine.Core` - Kampanya motoru
+
+Detaylar icin [packages](packages) sayfasina bakin.
+
+## Hizli Baslangic
 
 ```bash
 dotnet add package Minima.RuleEngine.Core
 ```
 
 ```csharp
-using Minima.RuleEngine.Core.Rule;
-using Minima.RuleEngine.Core.Models;
+using RuleEngine.Core.Extensions;
 
-public class CustomerInput : RuleInputModel
-{
-    public int Age { get; set; }
-    public bool HasLicense { get; set; }
-    public string CustomerType { get; set; } = string.Empty;
-}
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRuleEngine();
+```
 
-var compiler = new RuleCompiler<CustomerInput, bool>();
-var ruleString = "Input.Age >= 18 && Input.HasLicense == true";
-var compiledRule = await compiler.CompileAsync("age-check", ruleString);
+Daha fazlasi: [getting-started](getting-started)
 
-var result = compiledRule.Invoke(new CustomerInput { Age = 20, HasLicense = true });
+## Dokumantasyon Haritasi
+
+- Baslangic ve kurulum: [getting-started](getting-started)
+- Feature matrix: [features](features)
+- Paketler ve surumleme: [packages](packages)
+- Mimari: [architecture](architecture)
+- RuleEngine.Core: [ruleengine-core](ruleengine-core)
+- CampaignEngine.Core: [campaignengine-core](campaignengine-core)
+- SQLite saglayici: [sqlite-provider](sqlite-provider)
+- Kural yazimi: [rule-authoring](rule-authoring)
+- Operasyon ve performans: [operations](operations)
+- Guvenlik: [security](security)
+- Surumleme ve release sureci: [release-process](release-process)
+- Katkida bulunma: [contributing](contributing)
+- Ornekler: [examples](examples)
+
+## Kurumsal Hazirlik
+
+- Surumleme politikasi ve release otomasyonu
+- Audit logging ve performans metrikleri
+- Tasarim zamani metadata katalogu
+- Guvenlik politikasi ve acik hata bildirim kanallari
+
+Sonraki adim: [architecture](architecture)
